@@ -40,6 +40,11 @@ type Config struct {
 	// pods by labels, fields, namespaces, nodes, etc.
 	Filter FilterConfig `mapstructure:"filter"`
 
+	// Selectors section allows specifying selectors to select
+	// pods by owner resources (Deployment, Job, CronJob, etc.).
+	// This is a FluxNinja extension.
+	Selectors []SelectorConfig `mapstructure:"selectors"`
+
 	// Association section allows to define rules for tagging spans, metrics,
 	// and logs with Pod metadata.
 	Association []PodAssociationConfig `mapstructure:"pod_association"`

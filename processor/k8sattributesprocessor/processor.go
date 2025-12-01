@@ -37,6 +37,7 @@ type kubernetesprocessor struct {
 	passthroughMode        bool
 	rules                  kube.ExtractionRules
 	filters                kube.Filters
+	selectors              []kube.Selector // FluxNinja extension
 	podAssociations        []kube.Association
 	podIgnore              kube.Excludes
 	waitForMetadata        bool
@@ -48,7 +49,7 @@ func (kp *kubernetesprocessor) initKubeClient(set component.TelemetrySettings, k
 		kubeClient = kube.New
 	}
 	if !kp.passthroughMode {
-		kc, err := kubeClient(set, kp.apiConfig, kp.rules, kp.filters, kp.podAssociations, kp.podIgnore, nil, nil, nil, nil, kp.waitForMetadata, kp.waitForMetadataTimeout)
+		kc, err := kubeClient(set, kp.apiConfig, kp.rules, kp.filters, kp.selectors, kp.podAssociations, kp.podIgnore, nil, nil, nil, nil, kp.waitForMetadata, kp.waitForMetadataTimeout)
 		if err != nil {
 			return err
 		}

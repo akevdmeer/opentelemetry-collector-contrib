@@ -62,6 +62,7 @@ type WatchClient struct {
 	Filters      Filters
 	Associations []Association
 	Exclude      Excludes
+	Selectors    []Selector // FluxNinja extension
 
 	// A map containing Namespace related data, used to associate them with resources.
 	// Key is namespace name
@@ -92,6 +93,7 @@ func New(
 	apiCfg k8sconfig.APIConfig,
 	rules ExtractionRules,
 	filters Filters,
+	selectors []Selector, // FluxNinja extension
 	associations []Association,
 	exclude Excludes,
 	newClientSet APIClientsetProvider,
@@ -109,6 +111,7 @@ func New(
 		logger:                 set.Logger,
 		Rules:                  rules,
 		Filters:                filters,
+		Selectors:              selectors, // FluxNinja extension
 		Associations:           associations,
 		Exclude:                exclude,
 		replicasetRegex:        rRegex,
@@ -935,6 +938,11 @@ func (c *WatchClient) shouldIgnorePod(pod *api_v1.Pod) bool {
 		if excludedPod.Name.MatchString(pod.Name) {
 			return true
 		}
+	}
+
+	// Check if the pod doesn't match any selector (FluxNinja extension)
+	if ShouldIgnorePodBySelector(pod, c.Selectors) {
+		return true
 	}
 
 	return false
