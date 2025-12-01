@@ -201,6 +201,8 @@ func createProcessorOpts(cfg component.Config) []option {
 		withFilterLabels(oCfg.Filter.Labels...),
 		withFilterFields(oCfg.Filter.Fields...),
 		withAPIConfig(oCfg.APIConfig),
+		// selectors (FluxNinja extension)
+		withSelectors(oCfg.Selectors),
 		withExtractPodAssociations(oCfg.Association...),
 		withExcludes(oCfg.Exclude),
 		withWaitForMetadataTimeout(oCfg.WaitForMetadataTimeout))
